@@ -1,0 +1,208 @@
+
+=> Install Virtual Environment
+
+    #Linux
+    sudo apt install python3-venv
+
+    
+=> Create Virtual Environment
+
+    #Linux/macOS
+    python3 -m venv myenv      // you can use anyname whatever you want "myenv"
+
+    #Windows
+    py -m venv myenv
+
+    => for activate 
+        #Linux/macOS
+        source myenv/bin/activate             // activate
+
+        #Windows
+        .\myenv\Scripts\activate             // activate
+
+        pip3 list 
+  
+        deactivate                          // deactivate 
+
+        pip3 list
+
+---------------------------------------------------------------------------------------
+
+=> mysql module  (v 9.4.0 )
+
+    https://pypi.org/project/mysql-connector-python/
+
+    pip3 install mysql-connector-python
+
+    pip3 list
+
+
+---------------------------------------------------------------------------------------
+
+=> python dotenv (v 1.1.1)
+
+    (i) Install
+    https://pypi.org/project/python-dotenv/
+
+    pip3 install python-dotenv
+
+    pip3 list
+
+    (ii) Create
+    create .env file
+
+
+    (iii) Import
+    from dotenv import load_dotenv
+    import os
+
+    load_dotenv()
+
+
+---------------------------------------------------------------------------------------
+
+
+https://firebase.google.com
+
+Click to Go to console > Get started >  Create a new Firebase project 
+Project Name = Pythonb1 Project 
+Click Continue
+
+
+Enable Gemini in Firebase  = unchecked
+Click Continue
+
+Enable Google Analytics for this project = Uncheck 
+Click Create Project > Continue  > Continue
+
+
+
+----------------------------------------------
+
+
+=> Register An App For Web 
+
+
+  => Config API key for Firebase SDK Code ( Software Development Kit)
+
+    Click "Project overview" > Project settings > General > click "web icon" 
+
+    Register app > App nickname = chatroomapp
+                  Also set up Firebase Hosting for this app = uncheck
+                  click "Register app" > click "Continue to console"
+
+
+----------------------------------------------
+
+=> Get Firebase SDK Code ( Software Development Kit)
+
+  Click "Project overview" > Project settings > General > Your apps > CDN >you can see your app codes
+
+
+  <script type="module">
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+    // TODO: Add SDKs for Firebase products that you want to use
+    // https://firebase.google.com/docs/web/setup#available-libraries
+
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyChTt1NeUUJR30ET5PpsHb3480L-TS_dSY",
+      authDomain: "es6-chatroom-project.firebaseapp.com",
+      projectId: "es6-chatroom-project",
+      storageBucket: "es6-chatroom-project.firebasestorage.app",
+      messagingSenderId: "811549271849",
+      appId: "1:811549271849:web:1650bc0f87ee106ac83938"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+  </script>
+
+
+----------------------------------------------
+
+  => Create Database 
+    Build > Firestore Database > Create Database 
+     (i) Select edition > Standard edition > click "Next"
+     (ii) Database ID & location
+            Database ID = (default)
+            Location = asia-southeast1 (Singapore)  > click "Next"
+    (iii) Configure > Start in production mode > click "Create"
+
+
+  => Error for writing (PERMISSION_DENIED)
+    Build > Firestore Database > Rules > allow read, write: if true; > click "Publish"
+  
+
+----------------------------------------------
+
+
+
+---------------------------------------------------------------------------------------
+
+// fireabase module
+https://firebase.google.com/docs/reference/admin/python
+
+pip install fireabase-admin
+
+pip3 list
+
+1. how to get fireabase service account as json file
+
+fireabase console > open project > project overview > project settings > service account > choose Python > generate new provate key >generate key >
+
+after download > 
+
+
+
+
+
+=> Mongodb driver
+Resource/Mongodb driver / Python > pymongo 
+https://www.mongodb.com/docs/languages/python/pymongo-driver/current/get-started/
+
+python -m pip install pymongo
+
+
+
+
+
+
+
+=> Deploy to server (render.com)
+
+(1) Prepare your project 
+   method1(manually)
+
+    1. create requirement.txt file
+    2. pip3 list > copy all dependencies and past to requirement.txt
+
+
+
+   method2(auto )
+
+   we don't need to create requirement.txt 
+   activate > pip3 freeze >requirement.txt
+
+
+(2) upload to github
+(3) Render (Click new > web service )
+source code > github repo
+Name = pythonmonogbot
+ProjectOptional = No project / No Environment
+language = Python 3
+Branch = Main 
+Region = Singapore
+RootDirectory = 
+Bulid Command = pip install -r requirement.txt 
+Start Command = python3 bot.py
+
+Environment variable = 
+TELEGRAM_TOKEN = "8302267733:AAGDvj5Z5z4DWVJO_E2E_PSKvOMf-Z7CYas"
+
+MONGO_URI=""
+
+click " Deploy Web Service"
+
+
